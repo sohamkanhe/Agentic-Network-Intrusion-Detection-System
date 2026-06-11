@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+websockets
+scapy
+joblib
+requests
+redis
+langchain
+langchain-google-genai
+langgraph
+langchain-core
+pydantic
+python-dotenv
+reportlab
+aiohttp

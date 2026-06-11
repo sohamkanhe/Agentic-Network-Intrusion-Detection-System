@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #050a15;
+  --panel-bg: rgba(10, 15, 30, 0.7);
+  --panel-hover: rgba(15, 25, 45, 0.8);
+  --border-color: rgba(0, 255, 255, 0.15);
+  --border-highlight: rgba(0, 255, 255, 0.4);
+
+  --text-main: #e2e8f0;
+  --text-muted: #8b9bb4;
+
+  --accent-cyan: #00f0ff;
+  --accent-red: #ff2a55;
+  --accent-orange: #ff9900;
+  --accent-green: #00ffa3;
+  --accent-purple: #b533ff;
+
+  --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.3);
+  --glow-red: 0 0 15px rgba(255, 42, 85, 0.3);
+  --glow-green: 0 0 15px rgba(0, 255, 163, 0.3);
+
+  --sidebar-width: 260px;
+  --header-height: 70px;
+
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  background-image:
+    radial-gradient(circle at 50% -20%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center, 0 0, 0 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* UTILITIES */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-highlight);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-danger {
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-red {
+  background: rgba(255, 42, 85, 0.15);
+  color: var(--accent-red);
+  border: 1px solid rgba(255, 42, 85, 0.3);
+}
+
+.badge-orange {
+  background: rgba(255, 153, 0, 0.15);
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+.badge-cyan {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+/* ANIMATIONS */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 42, 85, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(255, 42, 85, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 5px rgba(255, 42, 85, 0.2);
+  }
+}
+
+.animate-pulse-danger {
+  animation: pulse-glow 2s infinite;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-highlight);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}

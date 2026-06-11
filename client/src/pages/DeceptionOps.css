@@ -1,0 +1,309 @@
+/* DeceptionOps.css — HoneyProxy-X Deception Operations Dashboard */
+
+.dop-page {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.page-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Summary Cards ─────────────────────────────────────────────────────────── */
+.dop-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 1400px) { .dop-summary-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px)  { .dop-summary-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.dop-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    transition: transform 0.15s;
+}
+.dop-summary-card:hover { transform: translateY(-2px); }
+.dop-summary-icon { flex-shrink: 0; opacity: 0.9; }
+.dop-summary-value { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.dop-summary-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 1px; }
+.dop-summary-sub   { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Graduated Response Ladder ─────────────────────────────────────────────── */
+.dop-ladder {
+    padding: 16px 20px;
+    border-radius: 12px;
+}
+.dop-ladder-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+.dop-ladder-steps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.dop-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 120px;
+    flex: 1;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+}
+.dop-step-score  { font-size: 11px; font-weight: 700; }
+.dop-step-badge  { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; border: 1px solid; }
+.dop-step-action { font-size: 10px; text-align: center; }
+.dop-step-count  { font-size: 18px; font-weight: 700; }
+.dop-ladder-arrow { color: var(--text-muted); flex-shrink: 0; }
+
+/* ── Tabs ───────────────────────────────────────────────────────────────────── */
+.dop-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0;
+}
+.dop-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -1px;
+}
+.dop-tab:hover  { color: var(--text-primary); }
+.dop-tab.active { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+.dop-tab-content { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Shared Panel ───────────────────────────────────────────────────────────── */
+.dop-panel { border-radius: 12px; overflow: hidden; }
+.dop-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+.dop-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.dop-count { font-size: 11px; color: var(--text-muted); }
+
+/* ── Search ─────────────────────────────────────────────────────────────────── */
+.dop-search {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 12px;
+    padding: 5px 10px;
+    outline: none;
+    width: 200px;
+    transition: border-color 0.15s;
+}
+.dop-search:focus { border-color: var(--accent-cyan); }
+
+/* ── Session Table ──────────────────────────────────────────────────────────── */
+.dop-table-wrap { overflow-x: auto; }
+.dop-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.dop-table thead th {
+    text-align: left;
+    padding: 10px 18px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255,255,255,0.02);
+}
+.dop-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.1s;
+}
+.dop-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+.dop-table tbody td { padding: 10px 18px; }
+.dop-row-honeypot { background: rgba(255, 107, 53, 0.04) !important; }
+.dop-row-blocked  { background: rgba(239, 68, 68, 0.04) !important; }
+.dop-empty { text-align: center; color: var(--text-muted); padding: 30px; font-size: 13px; }
+.text-center { text-align: center; }
+
+/* ── Score Bar ──────────────────────────────────────────────────────────────── */
+.score-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 130px;
+}
+.score-bar-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+.score-label { font-size: 11px; font-weight: 600; min-width: 32px; }
+
+/* ── Badges ─────────────────────────────────────────────────────────────────── */
+.dop-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.badge-green  { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+.badge-yellow { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+.badge-orange { background: rgba(255,107,53,0.15);  color: #ff6b35; }
+.badge-red    { background: rgba(239,68,68,0.15);   color: var(--accent-red); }
+
+/* ── Honeypot Feed ──────────────────────────────────────────────────────────── */
+.dop-feed { max-height: 560px; overflow-y: auto; }
+.dop-feed-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.1s;
+}
+.dop-feed-row:hover { background: rgba(255,255,255,0.03); }
+.dop-feed-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    color: var(--accent-cyan);
+    margin-top: 2px;
+}
+.dop-ev-command_attempt  .dop-feed-icon { color: #a78bfa; background: rgba(167,139,250,0.1); }
+.dop-ev-credential_entry .dop-feed-icon { color: #f59e0b; background: rgba(245,158,11,0.1); }
+.dop-ev-exploit_attempt  .dop-feed-icon { color: var(--accent-red); background: rgba(239,68,68,0.1); }
+.dop-ev-suspicious_path  .dop-feed-icon { color: #ff6b35; background: rgba(255,107,53,0.1); }
+
+.dop-feed-content { flex: 1; min-width: 0; }
+.dop-feed-line1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+.dop-feed-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+.dop-ip   { color: var(--accent-cyan); font-size: 12px; }
+.dop-path { color: var(--text-muted);  font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dop-cmd  { color: #a78bfa; font-size: 11px; }
+.dop-cred { color: #f59e0b; font-size: 11px; }
+.dop-feed-time { font-size: 10px; flex-shrink: 0; padding-top: 3px; }
+.dop-empty-feed { text-align: center; color: var(--text-muted); padding: 40px; font-size: 13px; }
+
+.dop-ev-type {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.dop-ev-label-command_attempt  { background: rgba(167,139,250,0.15); color: #a78bfa; }
+.dop-ev-label-credential_entry { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+.dop-ev-label-exploit_attempt  { background: rgba(239,68,68,0.15);   color: var(--accent-red); }
+.dop-ev-label-suspicious_path  { background: rgba(255,107,53,0.15);  color: #ff6b35; }
+.dop-ev-label-interaction      { background: rgba(255,255,255,0.07); color: var(--text-muted); }
+
+/* ── Campaigns Panel ────────────────────────────────────────────────────────── */
+.dop-phase-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+.dop-phase-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.dop-phase-count { font-size: 13px; font-weight: 700; }
+.dop-phase-name  { opacity: 0.85; }
+.phase-initial  { background: rgba(99,102,241,0.15); color: #818cf8; }
+.phase-auth     { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+.phase-explore  { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.phase-staging  { background: rgba(239,68,68,0.15);  color: var(--accent-red); }
+
+.dop-campaigns { padding: 4px 0; }
+.dop-campaign-row {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.1s;
+}
+.dop-campaign-row:hover { background: rgba(255,255,255,0.03); }
+.dop-campaign-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+.dop-campaign-meta { font-size: 11px; margin-bottom: 6px; }
+.dop-campaign-cmds { display: flex; gap: 6px; flex-wrap: wrap; }
+.dop-cmd-chip {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(167,139,250,0.1);
+    color: #a78bfa;
+    white-space: nowrap;
+}

@@ -1,0 +1,46 @@
+version: '3.8'
+
+# VANGUARD NIPS — Network Intrusion PREVENTION System
+#
+# Traffic flow:
+#   Attacker → :8080 (L7 Proxy) → victim_app:5000  (clean traffic)
+#                                 → honeypot:8888   (deception layer)
+#   L4 NIDS passively monitors the docker0 interface
+
+services:
+
+  # ── Victim Application (sits BEHIND the proxy) ───────────────────────────
+  victim_app:
+    build: ./victim_app
+    container_name: vanguard_victim
+    network_mode: "bridge"
+    ports:
+      - "5000:5000"     # direct access for L4 NIDS testing
+    environment:
+      - FLASK_ENV=development
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "2m"
+        max-file: "1"
+
+  # ── Redis (cross-layer communication bus) ───────────────────────────────
+  redis:
+    image: redis:alpine
+    container_name: vanguard_redis
+    network_mode: "bridge"
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+# NOTE: The NIPS API (port 8000), L7 Proxy (port 8080), and Honeypot (port 8888)
+# are all started directly by api.py (FastAPI startup events) and run on the HOST,
+# not in containers. This lets the L4 NIDS (Scapy) sniff the docker0 interface
+# while the proxy handles L7 interception simultaneously.
+#
+# Start command:
+#   cd be && sudo python -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
