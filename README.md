@@ -99,7 +99,7 @@ docker compose version
 ### 3.1 Clone and navigate
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/sohamkanhe/Agentic-Network-Intrusion-Detection-System.git
 cd nids
 ```
 
